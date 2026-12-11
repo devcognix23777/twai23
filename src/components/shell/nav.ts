@@ -9,7 +9,7 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
-  { href: "/", label: "Command Centre", short: "Command", icon: "hexagon", group: "Command" },
+  { href: "/terminal", label: "Command Centre", short: "Command", icon: "hexagon", group: "Command" },
   { href: "/markets", label: "Markets", short: "Markets", icon: "candles", group: "Trade" },
   { href: "/paper", label: "Paper Trading", short: "Paper", icon: "ticket", group: "Trade" },
   { href: "/portfolio", label: "Portfolio", short: "Portfolio", icon: "pie", group: "Trade" },
@@ -21,9 +21,8 @@ export const NAV: NavItem[] = [
   { href: "/settings", label: "Settings", short: "Settings", icon: "sliders", group: "Operate" },
 ];
 
-export const MOBILE_PRIMARY = ["/", "/markets", "/paper", "/portfolio"];
+export const MOBILE_PRIMARY = ["/terminal", "/markets", "/paper", "/portfolio"];
 
 export function isActive(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(href + "/");
 }

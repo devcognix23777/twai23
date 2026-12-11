@@ -60,7 +60,7 @@ export function SettingsView() {
   return (
     <div className="mx-auto flex max-w-[1200px] flex-col gap-4">
       <div>
-        <h1 className="text-2xl font-semibold">Settings</h1>
+        <h1 className="page-title">Settings</h1>
         <p className="text-sm text-fg-secondary">Display preferences are stored in this browser. Credentials live only in server environment variables.</p>
       </div>
       <Panel title="Appearance & time" eyebrow="Display">
@@ -148,7 +148,7 @@ export function SettingsView() {
           </div>
           <ol className="list-decimal space-y-1.5 pl-5 text-[13px] text-fg-secondary">
             <li>Create a Kite Connect app at <a className="text-brand-aqua-text underline" href="https://developers.kite.trade/" target="_blank" rel="noreferrer">developers.kite.trade</a> (paid by Zerodha; requires your own Zerodha account).</li>
-            <li>Set its redirect URL to <code className="num rounded-xs bg-surface-3 px-1 text-fg">{origin || "<your-origin>"}/api/broker/kite/callback</code>.</li>
+            <li>Set its redirect URL to <code className="num break-all rounded-xs bg-surface-3 px-1 text-fg">{origin || "<your-origin>"}/api/broker/kite/callback</code>.</li>
             <li>Add <code className="num">KITE_API_KEY</code> and <code className="num">KITE_API_SECRET</code> to the server environment and restart.</li>
             <li>Log in here once per trading day — Kite tokens expire at 06:00 IST.</li>
           </ol>

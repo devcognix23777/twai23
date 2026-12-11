@@ -41,7 +41,7 @@ export interface PriceChartHandle {
 }
 
 /** Tick labels in the user's zone: dates at day/month/year boundaries, clock time within a day. */
-function tickFormatter(tz: string) {
+export function tickFormatter(tz: string) {
   const time = tzFormatter(tz, { hour: "2-digit", minute: "2-digit" });
   const day = tzFormatter(tz, { day: "2-digit", month: "short" });
   const month = tzFormatter(tz, { month: "short", year: "2-digit" });
@@ -50,7 +50,7 @@ function tickFormatter(tz: string) {
     type === TickMarkType.Year ? year(t) : type === TickMarkType.Month ? month(t) : type === TickMarkType.DayOfMonth ? day(t) : time(t);
 }
 
-function tzFormatter(tz: string, opts: Intl.DateTimeFormatOptions) {
+export function tzFormatter(tz: string, opts: Intl.DateTimeFormatOptions) {
   const f = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour12: false, ...opts });
   return (t: Time) => f.format(new Date((t as number) * 1000));
 }
@@ -99,7 +99,7 @@ export const PriceChart = forwardRef<
       layout: {
         background: { type: ColorType.Solid, color: "transparent" },
         textColor: palette.text,
-        fontFamily: "var(--font-mono), ui-monospace, monospace",
+        fontFamily: palette.fontMono,
         fontSize: 11,
         attributionLogo: true,
       },
@@ -207,7 +207,7 @@ export function LineChart({
     const c = createChart(host.current, {
       autoSize: true,
       height,
-      layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: palette.text, fontSize: 11, fontFamily: "var(--font-mono), monospace" },
+      layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: palette.text, fontSize: 11, fontFamily: palette.fontMono },
       grid: { vertLines: { color: palette.grid }, horzLines: { color: palette.grid } },
       rightPriceScale: { borderColor: palette.border },
       timeScale: { borderColor: palette.border, tickMarkFormatter: tickFormatter(tz) },

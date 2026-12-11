@@ -17,6 +17,13 @@ export interface ChartPalette {
   lime: string;
   warn: string;
   crosshair: string;
+  ink: string;
+  inverse: string;
+  violetLine: string;
+  violetFill: string;
+  violetFade: string;
+  /** Resolved mono font stack (canvas cannot read CSS variables). */
+  fontMono: string;
 }
 
 function v(name: string, alpha = 1): string {
@@ -42,6 +49,12 @@ function read(): ChartPalette {
     lime: v("brand-lime-text"),
     warn: v("warning"),
     crosshair: v("text-muted", 0.6),
+    ink: v("text-primary"),
+    inverse: v("text-inverse"),
+    violetLine: v("brand-violet-text"),
+    violetFill: v("brand-violet", 0.2),
+    violetFade: v("brand-violet", 0),
+    fontMono: getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim() || "ui-monospace, monospace",
   };
 }
 

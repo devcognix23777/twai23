@@ -1,11 +1,27 @@
 import Link from "next/link";
-import { Button, StateView } from "@/components/ui";
+import { StateView } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-xl py-10">
-      <h1 className="sr-only">Not found</h1>
-      <StateView state="empty" title="Page not found" description="That route or symbol does not exist." action={<Link href="/"><Button variant="primary">Back to Command Centre</Button></Link>} />
-    </div>
+    <main id="main" className="container-site flex min-h-dvh items-center justify-center py-16">
+      <div className="max-w-xl">
+        <h1 className="sr-only">Not found</h1>
+        <StateView
+          state="empty"
+          title="Page not found"
+          description="That route or symbol does not exist."
+          action={
+            <>
+              <Link href="/terminal" className="inline-flex h-10 items-center rounded-pill bg-surface-inverse px-5 text-sm font-medium text-fg-inverse">
+                Open the terminal
+              </Link>
+              <Link href="/" className="inline-flex h-10 items-center rounded-pill border border-line-strong px-5 text-sm font-medium text-fg">
+                Home
+              </Link>
+            </>
+          }
+        />
+      </div>
+    </main>
   );
 }

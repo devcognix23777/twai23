@@ -127,7 +127,7 @@ export function ResearchView() {
     <div className="mx-auto flex max-w-[1700px] flex-col gap-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Research</h1>
+          <h1 className="page-title">Research</h1>
           <p className="text-sm text-fg-secondary">Indicator and statistics tools computed in your browser on real Binance candles.</p>
         </div>
         <div className="flex flex-wrap items-end gap-2">

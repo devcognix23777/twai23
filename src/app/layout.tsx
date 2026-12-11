@@ -1,22 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { ToastProvider } from "@/components/ui/Toast";
 import { DataRuntime } from "@/components/shell/DataRuntime";
-import { LegalFooter } from "@/components/shell/LegalFooter";
-import { MobileNav } from "@/components/shell/MobileNav";
-import { Sidebar } from "@/components/shell/Sidebar";
-import { Topbar } from "@/components/shell/Topbar";
 import "./globals.css";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap", weight: ["500", "600", "700"] });
-const ui = Inter({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400", "500", "600"] });
+/** Geist for UI and display, Geist Mono for every number, Instrument Serif for editorial italics. */
+const sans = Geist({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin"], variable: "--font-serif", display: "swap", weight: "400", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  title: { default: "TradingWave AI — Command Centre", template: "%s · TradingWave AI" },
+  title: { default: "TradingWave AI — The AI that trades with discipline", template: "%s · TradingWave AI" },
   description:
-    "Multi-asset research, backtesting and paper trading on real market data. Live execution through your own broker.",
+    "One AI core, eight specialist agents, one engine: research, paper trade and execute live through your own broker. Real market data only.",
   applicationName: "TradingWave AI",
 };
 
@@ -24,35 +21,22 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#06070E" },
-    { media: "(prefers-color-scheme: light)", color: "#F4F5FA" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAF7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0B" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${ui.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
-        <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <ToastProvider>
             <DataRuntime />
-            <div id="app-root" className="relative flex min-h-dvh">
-              <div className="aurora pointer-events-none fixed inset-0 -z-10" aria-hidden />
-              <Sidebar />
-              <div className="flex min-w-0 flex-1 flex-col">
-                <Topbar />
-                <main id="main" tabIndex={-1} className="flex-1 px-3 pb-6 pt-4 outline-none sm:px-5 lg:px-6">
-                  {children}
-                </main>
-                <div className="pb-bottomnav md:pb-0">
-                  <LegalFooter />
-                </div>
-              </div>
-              <MobileNav />
-            </div>
+            {children}
           </ToastProvider>
         </ThemeProvider>
       </body>

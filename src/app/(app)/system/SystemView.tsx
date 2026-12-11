@@ -62,7 +62,7 @@ export function SystemView() {
     <div className="mx-auto flex max-w-[1700px] flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">System</h1>
+          <h1 className="page-title">System</h1>
           <p className="text-sm text-fg-secondary">Health of every data connection, measured in this browser.</p>
         </div>
         <StatusDot state={online ? "connected" : "disconnected"} label={online ? "Browser online" : "Browser offline"} />

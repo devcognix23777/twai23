@@ -35,7 +35,7 @@ export function MarketsView() {
     <div className="mx-auto flex max-w-[1600px] flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Markets</h1>
+          <h1 className="page-title">Markets</h1>
           <p className="text-sm text-fg-secondary">Real feeds only. Markets without a configured source say so.</p>
         </div>
         <Tabs idBase="mkt" label="Market" items={TABS.map((t) => ({ id: t.id, label: t.label }))} value={tab} onChange={setTab} />

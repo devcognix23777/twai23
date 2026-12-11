@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { AICore } from "@/components/command/AICore";
 import { AgentGrid } from "@/components/command/AgentGrid";
 import { ConnectivityPanel } from "@/components/command/ConnectivityPanel";
 import { SessionsPanel } from "@/components/command/SessionsPanel";
 import { IndiaWatchPanel, WatchlistPanel } from "@/components/command/WatchlistPanel";
+
+export const metadata: Metadata = { title: "Command Centre" };
 
 export default function CommandCentre() {
   return (

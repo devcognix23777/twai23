@@ -20,7 +20,7 @@ export function PaperView() {
     <div className="mx-auto flex max-w-[1800px] flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold">Paper trading <Badge tone="aqua">Simulated</Badge>{kill ? <Badge tone="bear">Kill switch on</Badge> : null}</h1>
+          <h1 className="flex items-center gap-2 page-title">Paper trading <Badge tone="aqua">Simulated</Badge>{kill ? <Badge tone="bear">Kill switch on</Badge> : null}</h1>
           <p className="text-sm text-fg-secondary">Orders fill against live Binance prices. Spot, long-only, USDT quote. Nothing is sent to an exchange.</p>
         </div>
         <Button variant="ghost" icon="refresh" onClick={() => setConfirm(true)}>Reset account</Button>

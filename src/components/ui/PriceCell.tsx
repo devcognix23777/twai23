@@ -15,6 +15,7 @@ export function PriceCell({
   className,
   size = "md",
   showArrow = true,
+  colorize = true,
 }: {
   value: number | null | undefined;
   decimals?: number;
@@ -23,6 +24,8 @@ export function PriceCell({
   className?: string;
   size?: "sm" | "md" | "lg" | "xl";
   showArrow?: boolean;
+  /** Colour the text by direction. Off = ink text; the flash and sr-only direction remain. */
+  colorize?: boolean;
 }) {
   const prev = useRef<number | null | undefined>(value);
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
@@ -57,9 +60,9 @@ export function PriceCell({
       className={cn(
         "num inline-flex items-center justify-end gap-1 rounded-xs px-1 font-medium",
         sz,
-        dir === "up" && "text-bull",
-        dir === "down" && "text-bear",
-        !dir && "text-fg",
+        colorize && dir === "up" && "text-bull",
+        colorize && dir === "down" && "text-bear",
+        (!dir || !colorize) && "text-fg",
         flash === "up" && "animate-flash-up",
         flash === "down" && "animate-flash-down",
         className,

@@ -99,7 +99,7 @@ export function PortfolioView() {
     <div className="mx-auto flex max-w-[1700px] flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Portfolio</h1>
+          <h1 className="page-title">Portfolio</h1>
           <p className="text-sm text-fg-secondary">Paper book marked to live prices, plus your broker holdings when connected.</p>
         </div>
         <Link href="/paper"><Button icon="ticket">Open paper trading</Button></Link>

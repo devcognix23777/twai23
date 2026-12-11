@@ -51,7 +51,7 @@ export function RiskView() {
   return (
     <div className="mx-auto flex max-w-[1600px] flex-col gap-4">
       <div>
-        <h1 className="text-2xl font-semibold">Risk</h1>
+        <h1 className="page-title">Risk</h1>
         <p className="text-sm text-fg-secondary">Pre-trade limits and surveillance for the paper book. Live broker orders are governed by your broker&apos;s RMS and SEBI rules.</p>
       </div>
       <section aria-labelledby="kill-title" className={cn("panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between", state.killSwitch && "border-bear/60 shadow-[0_0_0_1px_rgb(var(--bearish)/0.4)]")}>

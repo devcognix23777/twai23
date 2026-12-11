@@ -87,7 +87,7 @@ export function StrategiesView() {
     <div className="mx-auto flex max-w-[1600px] flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Strategies</h1>
+          <h1 className="page-title">Strategies</h1>
           <p className="text-sm text-fg-secondary">Rule-based, long-only strategies on indicators for NSE, BSE, MCX and crypto. Saved in this browser only.</p>
         </div>
         <div className="flex flex-wrap gap-2">

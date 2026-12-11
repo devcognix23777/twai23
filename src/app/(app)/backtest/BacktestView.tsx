@@ -146,7 +146,7 @@ export function BacktestView() {
   if (strategies.length === 0)
     return (
       <div className="mx-auto max-w-[900px]">
-        <h1 className="mb-4 text-2xl font-semibold">Backtest</h1>
+        <h1 className="mb-4 page-title">Backtest</h1>
         <Panel>
           <StateView state="empty" title="No saved strategies" description="Backtests run a saved strategy on real historical candles from Binance or your India broker." action={<Link href="/strategies"><Button variant="primary" icon="plus">Create a strategy</Button></Link>} />
         </Panel>
@@ -157,7 +157,7 @@ export function BacktestView() {
   return (
     <div className="mx-auto flex max-w-[1700px] flex-col gap-4">
       <div>
-        <h1 className="text-2xl font-semibold">Backtest</h1>
+        <h1 className="page-title">Backtest</h1>
         <p className="text-sm text-fg-secondary">Historical simulation on real candles: Binance spot for crypto, your signed-in broker for NSE, BSE and MCX. Fills at next bar open, fees and slippage applied.</p>
       </div>
       <Panel padded>
