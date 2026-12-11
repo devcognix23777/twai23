@@ -46,7 +46,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             role={t.tone === "error" ? "alert" : "status"}
-            className="pointer-events-auto flex w-full animate-toast-in items-start gap-3 rounded-md border border-line-strong bg-surface-1 p-3 shadow-lg sm:max-w-[360px]"
+            className="pointer-events-auto flex w-full animate-toast-in items-start gap-3 rounded-xl border border-line bg-surface-1/95 p-3.5 shadow-lg backdrop-blur-xl sm:max-w-[360px]"
           >
             <Icon name={TONE[t.tone].icon} size={18} className={cn("mt-0.5 shrink-0", TONE[t.tone].cls)} />
             <div className="min-w-0 flex-1">

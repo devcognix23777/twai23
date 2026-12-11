@@ -33,7 +33,7 @@ function FeedPill() {
   return (
     <Link
       href="/system"
-      className="hidden h-8 items-center rounded-pill border border-line bg-surface-2 px-2.5 hover:border-line-strong sm:inline-flex"
+      className="hidden h-8 items-center rounded-pill border border-line bg-surface-1 px-3 transition-colors duration-fast hover:border-line-strong sm:inline-flex"
       aria-label={`Market data: ${text}. Open system health`}
     >
       <StatusDot state={state} label={text} />
@@ -69,11 +69,11 @@ export function Topbar() {
   const pathname = usePathname();
   const current = NAV.find((n) => isActive(pathname, n.href));
   return (
-    <header className="sticky top-0 z-30 flex h-topbar items-center gap-3 border-b border-line bg-bg/85 px-3 backdrop-blur sm:px-5">
-      <Link href="/" className="flex items-center md:hidden" aria-label="TradingWave AI — Command Centre">
+    <header className="sticky top-0 z-30 flex h-topbar items-center gap-3 border-b border-line bg-bg/80 px-3 backdrop-blur-xl sm:px-6 lg:px-8">
+      <Link href="/" className="flex items-center md:hidden" aria-label="TradingWave AI home">
         <LogoMark size={26} />
       </Link>
-      <p className="min-w-0 truncate font-display text-[15px] font-semibold text-fg">{current?.label ?? "TradingWave AI"}</p>
+      <p className="min-w-0 truncate text-[15px] font-semibold tracking-tight text-fg">{current?.label ?? "TradingWave AI"}</p>
       <div className="ml-auto flex items-center gap-2">
         <FeedPill />
         <Clock />

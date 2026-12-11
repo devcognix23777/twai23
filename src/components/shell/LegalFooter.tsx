@@ -1,6 +1,8 @@
-export function LegalFooter() {
+import { cn } from "@/components/ui/cn";
+
+export function LegalFooter({ className }: { className?: string }) {
   return (
-    <footer className="border-t border-line px-4 py-5 text-[12px] leading-relaxed text-fg-muted sm:px-6" aria-label="Legal">
+    <footer className={cn("border-t border-line px-4 py-6 text-[12px] leading-relaxed text-fg-muted sm:px-6 lg:px-8", className)} aria-label="Legal">
       <p>
         <strong className="font-semibold text-fg-secondary">Not investment advice.</strong> TradingWave AI is a research and
         paper-trading tool. Backtests and paper results are hypothetical and do not guarantee future returns. Live execution

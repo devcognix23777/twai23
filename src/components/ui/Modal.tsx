@@ -71,7 +71,7 @@ export function Modal({
   if (!open || typeof document === "undefined") return null;
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 animate-[toast-in_var(--motion-base)_var(--ease-standard)] bg-black/40 backdrop-blur-sm" onClick={onClose} aria-hidden />
       <div
         ref={ref}
         role="dialog"
@@ -80,13 +80,13 @@ export function Modal({
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
         className={cn(
-          "relative z-10 flex max-h-[90dvh] w-full flex-col rounded-t-xl border border-line-strong bg-surface-1 shadow-lg sm:rounded-xl",
+          "relative z-10 flex max-h-[90dvh] w-full animate-page-in flex-col rounded-t-2xl border border-line bg-surface-1 shadow-lg sm:rounded-2xl",
           size === "sm" ? "sm:max-w-md" : size === "lg" ? "sm:max-w-3xl" : "sm:max-w-xl",
         )}
       >
         <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
           <div>
-            <h2 id={titleId} className="text-lg font-semibold">
+            <h2 id={titleId} className="text-lg font-semibold tracking-[-0.02em]">
               {title}
             </h2>
             {description ? (

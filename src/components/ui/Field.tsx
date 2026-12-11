@@ -4,8 +4,8 @@ import { cn } from "./cn";
 import { Icon } from "./Icon";
 
 const control =
-  "h-10 w-full rounded-md border border-line-strong bg-surface-2 px-3 text-sm text-fg placeholder:text-fg-muted " +
-  "transition-colors duration-fast hover:border-fg-muted focus:border-focus focus:outline-none focus-visible:outline-2 " +
+  "h-10 w-full rounded-lg border border-line-strong bg-surface-1 px-3 text-sm text-fg shadow-sm placeholder:text-fg-muted " +
+  "transition-[border-color,box-shadow] duration-fast hover:border-fg-muted focus:border-focus focus:outline-none focus:ring-4 focus:ring-focus/15 focus-visible:outline-2 " +
   "disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-bear";
 
 export function FieldShell({
@@ -25,7 +25,7 @@ export function FieldShell({
 }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-[12px] font-medium text-fg-secondary">
+      <label htmlFor={id} className="text-[12.5px] font-medium text-fg-secondary">
         {label}
       </label>
       {children}

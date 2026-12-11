@@ -6,7 +6,7 @@ import { useMounted } from "@/lib/hooks/useNow";
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useMounted();
-  const dark = !mounted || resolvedTheme !== "light";
+  const dark = mounted && resolvedTheme === "dark";
   return (
     <IconButton
       icon={dark ? "sun" : "moon"}

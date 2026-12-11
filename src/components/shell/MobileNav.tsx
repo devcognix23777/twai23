@@ -50,7 +50,7 @@ export function MobileNav() {
     <>
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface-1/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
       >
         <ul className="grid h-bottomnav grid-cols-5">
           {primary.map((n) => {
@@ -62,10 +62,10 @@ export function MobileNav() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium",
-                    active ? "text-brand-aqua-text" : "text-fg-secondary",
+                    active ? "text-fg" : "text-fg-muted",
                   )}
                 >
-                  <Icon name={n.icon} size={20} />
+                  <Icon name={n.icon} size={20} className={active ? "text-brand-violet-text" : undefined} />
                   {n.short}
                 </Link>
               </li>
@@ -80,7 +80,7 @@ export function MobileNav() {
               onClick={() => setOpen(true)}
               className={cn(
                 "flex h-full w-full flex-col items-center justify-center gap-1 text-[11px] font-medium",
-                moreActive ? "text-brand-aqua-text" : "text-fg-secondary",
+                moreActive ? "text-fg" : "text-fg-muted",
               )}
             >
               <Icon name="menu" size={20} />
@@ -91,14 +91,14 @@ export function MobileNav() {
       </nav>
       {open ? (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div className="absolute inset-0 bg-black/60" aria-hidden onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" aria-hidden onClick={() => setOpen(false)} />
           <div
             id="mobile-drawer"
             ref={drawer}
             role="dialog"
             aria-modal="true"
             aria-label="All sections"
-            className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-xl border-t border-line-strong bg-surface-1 p-4 pb-[calc(env(safe-area-inset-bottom)+16px)] shadow-lg"
+            className="absolute inset-x-0 bottom-0 max-h-[85dvh] animate-page-in overflow-y-auto rounded-t-2xl border-t border-line bg-surface-1 p-5 pb-[calc(env(safe-area-inset-bottom)+20px)] shadow-lg"
           >
             <div className="mb-3 flex items-center justify-between">
               <span className="flex items-center gap-2">
@@ -108,6 +108,12 @@ export function MobileNav() {
               <IconButton icon="x" label="Close menu" size="sm" onClick={() => setOpen(false)} />
             </div>
             <ul className="grid grid-cols-2 gap-2">
+              <li className="col-span-2">
+                <Link href="/" className="flex h-12 items-center gap-2.5 rounded-lg border border-line px-3 text-sm font-medium text-fg-secondary">
+                  <Icon name="arrowUpRight" size={18} />
+                  TradingWave home
+                </Link>
+              </li>
               {NAV.map((n) => {
                 const active = isActive(pathname, n.href);
                 return (
@@ -116,11 +122,11 @@ export function MobileNav() {
                       href={n.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex h-12 items-center gap-2.5 rounded-md border px-3 text-sm font-medium",
-                        active ? "border-brand-aqua/50 bg-surface-3 text-fg" : "border-line text-fg-secondary",
+                        "flex h-12 items-center gap-2.5 rounded-lg border px-3 text-sm font-medium",
+                        active ? "border-line-strong bg-surface-2 text-fg" : "border-line text-fg-secondary",
                       )}
                     >
-                      <Icon name={n.icon} size={18} className={active ? "text-brand-aqua-text" : undefined} />
+                      <Icon name={n.icon} size={18} className={active ? "text-brand-violet-text" : undefined} />
                       {n.label}
                     </Link>
                   </li>

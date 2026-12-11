@@ -28,16 +28,16 @@ export function Panel({
   return (
     <As className={cn("panel flex min-w-0 flex-col", className)} {...rest}>
       {(title || actions || eyebrow) && (
-        <header className="flex min-h-[48px] flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-line px-4 py-2.5">
+        <header className="flex min-h-[52px] flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-line px-4 py-3 sm:px-5">
           <div className="min-w-0">
             {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-            {title ? <H className="truncate text-[15px] font-semibold">{title}</H> : null}
+            {title ? <H className="truncate text-[15px] font-semibold tracking-[-0.015em]">{title}</H> : null}
           </div>
           {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
         </header>
       )}
-      <div className={cn("min-w-0 flex-1", padded && "p-4")}>{children}</div>
-      {footer ? <footer className="border-t border-line px-4 py-2.5 text-xs text-fg-muted">{footer}</footer> : null}
+      <div className={cn("min-w-0 flex-1", padded && "p-4 sm:p-5")}>{children}</div>
+      {footer ? <footer className="border-t border-line px-4 py-3 text-xs text-fg-muted sm:px-5">{footer}</footer> : null}
     </As>
   );
 }
