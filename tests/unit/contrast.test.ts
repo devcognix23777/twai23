@@ -30,7 +30,7 @@ const accentText = [
   "agent-risk", "agent-research", "agent-portfolio", "agent-system",
 ];
 
-describe.each(Object.entries(themes))("Aurora AI %s theme — WCAG 2.2 AA", (_name, t) => {
+describe.each(Object.entries(themes))("Paper & Ink %s theme — WCAG 2.2 AA", (_name, t) => {
   for (const fg of [...bodyText, ...accentText]) {
     for (const bg of surfaces) {
       it(`${fg} on ${bg} ≥ 4.5:1`, () => {
