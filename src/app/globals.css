@@ -8,14 +8,21 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   body {
     @apply bg-bg font-sans text-fg antialiased;
-    font-feature-settings: "cv11", "ss01";
+    font-feature-settings: "ss01", "cv11";
+    letter-spacing: -0.006em;
     min-height: 100dvh;
   }
   h1, h2, h3, h4 {
     @apply font-display tracking-tight text-fg;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
     outline: 2px solid rgb(var(--focus-ring));
@@ -23,7 +30,8 @@
     border-radius: 4px;
   }
   ::selection {
-    background: rgb(var(--brand-violet) / 0.35);
+    background: rgb(var(--brand-violet) / 0.22);
+    color: rgb(var(--text-primary));
   }
   * {
     scrollbar-width: thin;
@@ -36,24 +44,68 @@
     @apply font-mono;
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum", "zero";
+    letter-spacing: -0.01em;
   }
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted;
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-fg-muted;
+  }
+  /* Editorial italic accent for display headlines. */
+  .serif-em {
+    @apply font-serif font-normal italic;
+    letter-spacing: -0.02em;
+  }
+  /* Consistent page titles across the terminal. */
+  .page-title {
+    @apply font-semibold text-fg;
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
   }
   .panel {
-    @apply rounded-lg border border-line bg-surface-1 shadow-sm;
+    @apply rounded-xl border border-line bg-surface-1 shadow-sm;
+  }
+  .container-site {
+    width: 100%;
+    max-width: calc(var(--site-max) + var(--site-gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--site-gutter);
   }
   .hairline-grid {
     background-image:
       linear-gradient(rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px),
       linear-gradient(90deg, rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-size: 56px 56px;
   }
   .aurora {
     background:
-      radial-gradient(60% 80% at 15% 0%, rgb(var(--brand-violet) / var(--aurora-a)), transparent 60%),
-      radial-gradient(50% 70% at 85% 10%, rgb(var(--brand-aqua) / calc(var(--aurora-a) * 0.8)), transparent 60%),
-      radial-gradient(40% 60% at 60% 100%, rgb(var(--brand-lime) / calc(var(--aurora-a) * 0.35)), transparent 60%);
+      radial-gradient(60% 50% at 20% 0%, rgb(var(--brand-violet) / calc(var(--aurora-a) * 0.6)), transparent 70%),
+      radial-gradient(40% 40% at 90% 10%, rgb(var(--brand-violet) / calc(var(--aurora-a) * 0.3)), transparent 70%);
+  }
+  /* Film grain: static SVG noise, composited once. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .fade-mask-x {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .fade-mask-b {
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--motion-slow) var(--ease-out-expo);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
   }
   .skip-link {
     @apply sr-only;

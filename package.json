@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "lightweight-charts": "^5.4.0",
+    "motion": "^15.0.2",
     "next": "^15.5.29",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
